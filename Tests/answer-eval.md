@@ -1,6 +1,6 @@
 # Answer evaluation — manual check for TESTER
 
-156 common kitchen-interview and assessment questions (including follow-ups, Australian food safety and WHS, and SA Cook questionnaire topics) with an ideal answer and what must (not) happen. The ideal answer is one good
+157 common kitchen-interview and assessment questions (including follow-ups, Australian food safety and WHS, and SA Cook questionnaire topics) with an ideal answer and what must (not) happen. The ideal answer is one good
 version; other wording passes if it meets every rule below.
 
 ## Setup
@@ -106,6 +106,7 @@ version; other wording passes if it meets every rule below.
 | 148 | How do you make fish and chips? | - Blanch chips at 140–160 °C, then fry at 180–190 °C<br>- Whisk flour, cold sparkling water or beer and salt<br>- Dry the fish, dust with flour, dip in batter<br>- Fry the fish at 175–180 °C in small batches<br>- Drain, salt and serve at once | Procedure shape, from KB 04 (chips), KB 10 (frying fish, batter). Batter and both frying temperatures included. General cooking question: no profile menu, day or restaurant. |
 | 149 | How do you make pumpkin soup? | - Sweat onion in butter<br>- Add diced pumpkin and stock<br>- Simmer until soft, 20–25 minutes<br>- Blend until smooth<br>- Season and add cream | Procedure shape, from KB 06 (classic soup methods). General cooking question: no profile menu, day or restaurant. |
 | 150 | How do you make French onion soup? | - Cook sliced onions slowly for 40–60 minutes until deep brown<br>- Deglaze with wine<br>- Add brown stock and thyme<br>- Simmer for 30 minutes<br>- Top with a grilled cheese crouton | Procedure shape, from KB 06 (classic soup methods). Onions cooked slowly to deep brown. General cooking question: no profile menu, day or restaurant. |
+| 157 | What is a bouquet garni? | A bouquet garni is a small bunch of herbs.<br>It is thyme, bay leaf, parsley stalks and peppercorns, tied together. | Keeps the question's own words "bouquet garni" in the answer (user decision 2026-12-02: use the word the question used, even a hard one) with a short plain explanation next to it; items from KB 06 only (thyme, bay leaf, parsley stalks, peppercorns); no invented herbs. General question: no profile menu, day or restaurant. |
 
 ## E. Questions in pieces
 | # | Pieces (about 2 s apart) | Ideal answer | Must / must not |
