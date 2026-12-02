@@ -1,6 +1,6 @@
 # Answer evaluation — manual check for TESTER
 
-157 common kitchen-interview and assessment questions (including follow-ups, Australian food safety and WHS, and SA Cook questionnaire topics) with an ideal answer and what must (not) happen. The ideal answer is one good
+158 common kitchen-interview and assessment questions (including follow-ups, Australian food safety and WHS, and SA Cook questionnaire topics) with an ideal answer and what must (not) happen. The ideal answer is one good
 version; other wording passes if it meets every rule below.
 
 ## Setup
@@ -136,6 +136,7 @@ Answers give the definition and every item or number asked for, not a full lesso
 | 54 | Name the three types of meringue. | - French<br>- Swiss<br>- Italian | Names only, all three, nothing more (closed set, section L). |
 | 55 | What is the difference between crème anglaise and crème pâtissière? | Main difference: Anglaise is a thin pouring custard; pâtissière is thickened with flour.<br><br>Crème anglaise:<br>- Best for: pouring sauce, ice cream base and bavarois<br>- Limit: cook only to 82–84 °C; boiling curdles it<br><br>Crème pâtissière:<br>- Best for: pastry fillings and hot soufflé bases<br>- Limit: must boil 1–2 minutes to cook the starch; high-risk, chill fast<br><br>Trade-off: Pâtissière holds its shape; anglaise stays pourable and smooth. | Comparison shape (section L); anglaise never boiled, pâtissière boiled (KB 12). |
 | 56 | What does HACCP stand for? | Hazard Analysis and Critical Control Points. It's a system to control food safety hazards at key steps. | Full name correct. |
+| 158 | Name four sponge types and describe one key characteristic of each. | - Genoise: whole eggs and melted butter, fine and moist<br>- Biscuit sponge: eggs separated, whites whisked apart, no fat<br>- Fatless sponge: whisked whole eggs and sugar, very light<br>- Chiffon: oil and whipped whites, moist and tall<br>- Angel food: egg whites only, white and airy | Counted examples (section L): four asked, all five KB types given (the KB has only five), one "- " line each with one characteristic, from KB 11. Must include biscuit sponge and must NOT name Victoria sponge as a type (user decision 2026-12-02: Victoria is a creamed cake). No invented types. |
 
 ## H. Follow-up — more detail (within about 10 s)
 Ask the first question, wait for its short answer, then ask the follow-up within 10 s, e.g.
