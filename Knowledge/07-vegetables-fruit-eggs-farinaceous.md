@@ -23,6 +23,7 @@ Potato types: waxy (low starch – Kipfler, Nicola, Chat, Pink Eye — hold shap
 - Boiling: green vegetables into boiling salted water, uncovered, cook quickly, refresh (blanch and refresh) to keep colour; root vegetables start in cold water.
 - Steaming, roasting (root vegetables, pumpkin, caramelised), grilling/char-grilling (zucchini, eggplant, capsicum), stir-frying, sautéing, deep frying (tempura, chips), braising (red cabbage, fennel, leeks), glazing (carrots with butter, sugar, a little water until syrupy), puréeing, baking (jacket potatoes, gratins), stuffing (capsicum, mushrooms).
 - Potato dishes: mash, duchess (mash + yolks, piped, baked), croquettes, Lyonnaise (with onions), Anna (layered, baked in butter), dauphinoise (baked in cream and garlic), boulangère (baked in stock with onion), rösti, fondant, château, hasselback, chips, wedges, gnocchi.
+- Mashed potato: I use floury potatoes, cut evenly, started in cold salted water. I simmer until tender, drain and let the steam off. I mash or rice them while hot, then beat in warm milk and butter and season. Overworking makes them gluey.
 - Nutrients: water-soluble vitamins (B, C) are lost into cooking water and by long cooking — cook as close to service as possible, in minimal water, don't soak cut vegetables, don't add bicarbonate of soda (destroys vitamins).
 - Colour changes: green chlorophyll turns olive-brown with acid and long cooking (cook uncovered, quickly); red (anthocyanin — red cabbage) stays red with acid, turns blue/purple with alkali; white vegetables stay white with acid (add lemon to cauliflower/celeriac water); orange (carotene) is stable.
 
@@ -43,8 +44,8 @@ Potato types: waxy (low starch – Kipfler, Nicola, Chat, Pink Eye — hold shap
   - Boiled: soft-boiled 3–4 min, medium 5–6 min, hard-boiled 8–10 min (from boiling); refresh hard-boiled eggs in cold water to prevent a green-grey ring (iron sulphide from overcooking).
   - Poached: fresh eggs, water 80–90°C with a little vinegar (helps the white set), no salt; 3–4 min; eggs Benedict (English muffin, ham, hollandaise), Florentine (spinach), Royale (smoked salmon).
   - Scrambled: low heat, stir gently with butter/cream; remove just before set (carry-over cooking); overcooked = rubbery and watery (syneresis).
-  - Fried: sunny side up, over easy/hard; basted.
-  - Omelette: French (rolled, pale, soft centre), flat (Spanish tortilla, frittata — finished in the oven), soufflé omelette (whites whisked).
+  - Fried: sunny side up, over easy/hard; basted. I heat a little oil or butter in a non-stick pan on medium heat, crack the egg in and cook until the white is set (2–3 minutes). For over easy, I turn it for a few seconds.
+  - Omelette: French (rolled, pale, soft centre), flat (Spanish tortilla, frittata — finished in the oven), soufflé omelette (whites whisked). French omelette method: I beat 2–3 eggs with salt. I heat butter in a pan until it foams, then pour in the eggs. I stir gently and pull the edges to the centre. I stop while the top is still creamy, then fold it onto a warm plate (1–2 minutes). No browning.
   - Shirred/baked (en cocotte), coddled, quiche, soufflé, custards, crêpes.
 - Functions of eggs in cooking: binding (rissoles), coating (egg wash for crumbing), aerating/foaming (sponges, meringue, soufflé), emulsifying (mayonnaise, hollandaise), thickening (custards, liaison), glazing (egg wash on pastry), enriching (pasta, brioche), clarifying (consommé raft), setting (quiche).
 

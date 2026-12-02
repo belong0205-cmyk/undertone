@@ -19,6 +19,7 @@
 - Stuffing/farce: cook stuffing separately or ensure the centre reaches 75°C; stuff just before cooking.
 - Cooking methods: roasting, pan-frying, steaming, stir-frying, sous vide, smoking, confit (below). Roast whole birds and rest them 10–15 min. Grilling or char-grilling: breast, thigh, spatchcock. Deep frying crumbed or battered: southern fried, karaage, schnitzel. Poaching in stock: breast, whole chicken. Braising or stewing: coq au vin, cacciatore, fricassée, curries.
 - Classic dishes: roast chicken, chicken Kiev (garlic butter, crumbed, fried), cordon bleu (ham, cheese). Parmigiana, coq au vin (red wine, lardons, mushrooms), chasseur, cacciatore, fricassée (white stew). Butter chicken, satay, green curry, Peking duck, duck à l'orange, roast turkey with cranberry.
+- Roast chicken: I dry the skin and rub it with oil or butter, salt and herbs. I truss it and roast it breast up at 180–200°C, about 20 minutes per 500 g plus 20 minutes, basting once or twice. It is done when the thigh reaches 75°C and the juices run clear. I rest it 10–15 minutes, then carve and make gravy from the juices.
 ### Poultry assessment answers
 - Crispy duck skin: score the skin without cutting the meat, dry uncovered in the fridge (salt), start skin-side down in a cold or medium pan to render the fat slowly, pour off fat, finish in the oven; whole duck: scald, dry overnight, roast on a rack.
 - Confit: cure legs in salt, garlic and thyme 12–24 h, rinse, dry, cover in duck fat, cook slowly (oven about 120–140°C, 2–3 h) until tender; store covered in the fat ≤5°C, labelled; crisp the skin before service; reheat thoroughly. Risk: low-oxygen fat storage (C. botulinum) — keep cold, use-by. Duck legs aren't poached: water doesn't render fat or crisp skin and the meat goes stringy; fat keeps it moist and rich.
@@ -63,7 +64,7 @@ Young calf, pale and lean: schnitzel/escalopes (leg), cutlets (loin), osso buco 
 ### Processed and cured meats
 Sausages, bacon, ham, prosciutto, pancetta, salami, chorizo, corned beef, pastrami, terrines and pâtés.
 ### Mince
-Highest risk, because surface bacteria are mixed all through it. I use it within 1–2 days and cook it to 75°C. Dishes: burgers, meatballs, rissoles, Bolognese, lasagne, cottage pie, kofta.
+Highest risk, because surface bacteria are mixed all through it. I use it within 1–2 days and cook it to 75°C. Dishes: burgers, meatballs, rissoles, Bolognese, lasagne, cottage pie, kofta. Bolognese: I sweat onion, carrot and celery, brown the mince well in batches, add tomato paste and red wine, then tomatoes or stock. I simmer it gently for 1–2 hours and season at the end. Lasagne: layers of pasta sheets, Bolognese and béchamel, with cheese on top. I bake it at about 180°C for 40–45 minutes until golden and bubbling, then rest it 10 minutes.
 ### Meat assessment answers
 - Spoilage — reject or discard: slimy or sticky surface, sour or off smell, grey-green colour, swollen or leaking vacuum packs, above 5°C on delivery, past use-by.
 - Pork belly: score the skin, dry uncovered overnight, rub with salt, slow-roast about 150–160°C for 2–3 h to render the fat, then blast at 220–240°C to crackle (or braise, press, chill, portion and crisp).

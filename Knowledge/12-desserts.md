@@ -26,6 +26,7 @@
 - Gelatine (animal origin — not vegetarian/halal unless certified): leaf (soak in cold water 5 min, squeeze, melt into warm liquid) or powder (sprinkle over cold water to bloom, then melt). Never boil gelatine. Fresh pineapple, kiwi, papaya, figs and ginger contain enzymes that stop it setting — cook the fruit first or use canned. About 1 leaf ≈ 2 g; check the brand's bloom strength/strength guide.
 - Agar agar (seaweed, vegan, sets firmer, must be boiled to activate, sets at room temperature).
 - Pectin (from fruit, vegan; needs sugar and acid — jams, pâte de fruit). Others: cornflour, eggs, chocolate (sets on cooling), cream cheese, freezing.
+- Panna cotta: per 500 mL cream, 50 g sugar, vanilla and 3–4 gelatine leaves (6–8 g) for a soft set. I bloom the leaves, heat the cream with the sugar and vanilla (no boil), melt in the squeezed gelatine, cool a little, pour into moulds and chill at least 4 hours.
 ### Mousses and bavarois
 Base (fruit purée, chocolate, custard) + aerating agent (whipped cream, Italian/French meringue, sabayon) + setting agent (gelatine for bavarois/fruit mousse; chocolate sets chocolate mousse). Fold gently to keep air; whip cream to soft peaks only (over-whipped cream turns grainy/butter). Chocolate mousse: melt chocolate gently, fold into a yolk and sugar sabayon, fold in soft-peak cream and meringue in thirds, portion, set ≥4 h at ≤5°C; pasteurised eggs. Runny mousse: too little chocolate or gelatine, gelatine not dissolved, cream over- or under-whipped, mix too warm, overfolded, not chilled long enough.
 ### Soufflés

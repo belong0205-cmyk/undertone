@@ -72,6 +72,11 @@ Pairings: Béarnaise – steak; hollandaise – eggs Benedict, asparagus, poache
 - Garnishes: brunoise, julienne, célestine (strips of crêpe), royale (savoury custard cut in shapes), with pasta, profiteroles.
 - Faults: cloudy consommé (boiled, stirred after the raft formed, greasy stock, stock not cold at start).
 
+### Classic soup methods
+- Pumpkin soup: I sweat onion in butter, add diced pumpkin and stock, simmer until soft (20–25 minutes), then blend, season and add cream.
+- Mushroom soup: I sweat onion, cook sliced mushrooms until their water has gone, add stock, simmer, blend and add cream.
+- French onion soup: I cook sliced onions slowly for 40–60 minutes until deep brown, deglaze with wine, add brown stock and thyme, simmer 30 minutes and top with a grilled cheese crouton.
+
 ### Soup portion sizes and service
 - Entrée 200–250 mL; main course 300–350 mL; cup ~150–200 mL.
 - Serve hot soups ≥75°C at service (very hot), in warmed bowls; cold soups in chilled bowls.
