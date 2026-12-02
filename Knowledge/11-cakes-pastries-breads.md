@@ -16,12 +16,12 @@
 | Method | How | Examples |
 |---|---|---|
 | Creaming | cream butter and sugar until light and fluffy (traps air), add eggs gradually (prevents curdling — add a little flour if it starts to split), fold in sifted flour alternately with liquid | butter cake, Victoria sponge (sandwich), cupcakes, Madeira, fruit cake, pound cake |
-| Whisking / foaming | whisk eggs and sugar to ribbon stage (sabayon), carefully fold in sifted flour (and melted butter for Genoise) | Genoise, sponge, Swiss roll, Savoiardi/ladyfingers, angel food cake (whites only) |
+| Whisking / foaming | whisk eggs and sugar to ribbon stage (sabayon), carefully fold in sifted flour (and melted butter for Genoise) | Genoise, biscuit sponge, Swiss roll, Savoiardi/ladyfingers, angel food cake (whites only) |
 | Rubbing-in | rub cold fat into flour with fingertips to breadcrumb stage, then add liquid | scones, shortcrust pastry, crumble, rock cakes |
 | Melting | melt fat, sugar and syrup together, cool slightly, mix into dry ingredients | gingerbread, brownies, Anzac biscuits, some muffins |
 | All-in-one / blending | all ingredients beaten together (usually with extra baking powder/soft margarine) | quick cakes, commercial batters |
 | Muffin method | mix wet and dry separately, combine briefly (lumpy batter — overmixing = tough, tunnels) | muffins, pancakes |
-- Sponge types: Genoise (whisked whole eggs, melted butter — fine, moist), Victoria (creamed butter — denser, sandwich), fatless sponge (whisked eggs and sugar — very light, Swiss roll), chiffon (oil and whipped whites — moist, tall), angel food (whites only — white, airy).
+- Sponge types: Genoise (whisked whole eggs, melted butter — fine, moist), biscuit sponge (eggs separated, whites whisked apart and folded in, no fat — light, dry, firm; ladyfingers), fatless sponge (whisked whole eggs and sugar — very light; Swiss roll), chiffon (oil and whipped whites — moist, tall), angel food (whites only — white, airy). Victoria sponge is a creamed butter cake, not one of these.
 - Baking: preheat oven (cakes usually 160–180°C), prepare tins (grease, line, flour), fill to about two-thirds, centre of the oven, don't open the door early (collapse).
 - Test if cooked: skewer comes out clean, springs back when lightly pressed, shrinks from the sides of the tin, golden colour. Cool in the tin ~5–10 min then on a wire rack.
 - Faults: sunken centre (underbaked, too much raising agent/sugar, door opened early, oven too cool), peaked/cracked top (oven too hot, too much flour), heavy/dense (too little raising agent, mixture curdled, overmixed after flour, under-creamed), tunnels (overmixed), dry (overbaked, too little fat/liquid), fruit sunk (batter too thin, fruit wet — toss in flour), burnt outside raw inside (oven too hot).
