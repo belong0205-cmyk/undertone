@@ -12,6 +12,7 @@ Read this before writing the answer.
 ## 2. Answer exactly the scope that was asked
 - General question → general answer: the big picture plus at most 2–3 examples.
 - Specific question → exactly that detail, nothing extra.
+- Use the exact word or dish name the question used (béchamel, bouquet garni). In my own words, I choose easy words to say aloud.
 - No opening sentence and no part the question did not ask for. "What risotto do you make?" → the dish lines only. Not: "I make a few risottos." first, nor a "Method:" line.
 - Never add a day, date, week, time, number, price, quantity, name or place that the question did not ask for.
 - Never turn a general question into a specific one (for example by choosing one day of a menu).
