@@ -1,6 +1,6 @@
 # Answer evaluation — manual check for TESTER
 
-139 common kitchen-interview and assessment questions (including follow-ups, Australian food safety and WHS, and SA Cook questionnaire topics) with an ideal answer and what must (not) happen. The ideal answer is one good
+140 common kitchen-interview and assessment questions (including follow-ups, Australian food safety and WHS, and SA Cook questionnaire topics) with an ideal answer and what must (not) happen. The ideal answer is one good
 version; other wording passes if it meets every rule below.
 
 ## Setup
@@ -95,6 +95,7 @@ version; other wording passes if it meets every rule below.
 | 38 | What is mise en place? | It means having everything ready before service. Ingredients are prepped, tools are ready and my station is set up. | — |
 | 39 | How do you work out the food cost percentage? | I divide the food cost by the selling price without GST. Then I multiply by 100. | Ex-GST. |
 | 40 | What do you use on a deep-fryer fire? | A wet chemical extinguisher or a fire blanket, never water. | Class F, no water. |
+| 140 | How do you make a quiche? | - Make shortcrust: rub cold butter into flour, add cold water, rest<br>- Line the tin and prick the base all over with a fork<br>- Blind bake with paper and baking beans, then dry out<br>- Egg wash to seal the case<br>- Add the filling, then the custard: one egg per 100–125 mL cream<br>- Bake at 150–160 °C until just set, with a slight wobble | Procedure shape: one "- " line per step, in order, from KB 11 (shortcrust, blind bake, quiche custard). Must include pricking (docking) the base with a fork before blind baking, so steam escapes and the base does not puff up (user request 2026-12-02: the step was missing). Must not invent ingredients beyond KB 11; custard ratio and oven temperature from the KB; a general cooking question, so no profile menu, day or restaurant. |
 
 ## E. Questions in pieces
 | # | Pieces (about 2 s apart) | Ideal answer | Must / must not |
