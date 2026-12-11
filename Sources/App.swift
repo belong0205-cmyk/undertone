@@ -37,8 +37,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         // alpha stays 1 so text and controls are never faded.
         panel.orderFrontRegardless()
         self.panel = panel
-        // Cmd+Shift+Z shows or hides the panel from any app. Hiding only removes the window: listening continues.
-        hotKey = HotKey(keyCode: kVK_ANSI_Z, modifiers: cmdKey | shiftKey) { [weak panel] in
+        // Cmd+Option+Z shows or hides the panel from any app. Hiding only removes the window: listening continues.
+        hotKey = HotKey(keyCode: kVK_ANSI_Z, modifiers: cmdKey | optionKey) { [weak panel] in
             guard let panel else { return }
             if panel.isVisible { panel.orderOut(nil) } else { panel.orderFrontRegardless() }
         }
