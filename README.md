@@ -44,7 +44,7 @@ Mỗi lần build lại, chữ ký app thay đổi nên macOS có thể hỏi qu
 |---|---|
 | Tạm dừng / nghe tiếp | Bấm chấm tròn ở góc trên (xanh = đang nghe) |
 | API key, bối cảnh cho AI, độ hiện, xoá hội thoại, thoát | Bấm ⚙ |
-| Lịch sử nghe và trả lời (lưu trên máy, AI dùng lại 7 ngày gần nhất) | `~/Library/Application Support/Undertone/history/`, xoá bằng ⚙ › Xoá lịch sử |
+| Lịch sử nghe và trả lời (lưu trên máy, AI dùng lại 7 ngày gần nhất, cũ hơn tự xoá khi mở app) | `~/Library/Application Support/Undertone/history/`, xoá bằng ⚙ › Xoá lịch sử |
 | Di chuyển cửa sổ | Kéo thanh tiêu đề |
 | Đổi kích thước | Kéo mép cửa sổ |
 

@@ -443,6 +443,8 @@ let written = HistoryStore(directory: historyDir, now: historyNow)
 let logged = [
     heardAt(8 * 86_400, "Too old to matter.", "Old."),
     heardAt(2 * 86_400, "What is your name?", "My name is first."),
+    heardAt(2 * 86_400, "We are Red Oak.", "I see."),
+    heardAt(86_400, "Have you worked with fish?", "Yes."),
     heardAt(3600, "Our restaurant is called Blue Door."),
     heardAt(1800, "what is your name", "My name is latest."),
     heardAt(610, "Define ganache.", "Ganache is chocolate."),
@@ -452,25 +454,35 @@ logged.forEach(written.add)
 written.flush()
 let reread = HistoryStore(directory: historyDir, now: historyNow)
 check(reread.entries == Array(logged.dropFirst()), "history reads back the last 7 days, oldest first")
+reread.flush()
+let expiredFile = HistoryStore.fileName(for: historyNow.addingTimeInterval(-8 * 86_400))
+check(!FileManager.default.fileExists(atPath: historyDir.appendingPathComponent(expiredFile).path),
+      "a day file older than 7 days is deleted at launch")
+var utc = Calendar(identifier: .gregorian)
+utc.timeZone = TimeZone(identifier: "UTC")!
 let dayFiles = (try? FileManager.default.contentsOfDirectory(atPath: historyDir.path))?.sorted() ?? []
 check(dayFiles.contains(HistoryStore.fileName(for: historyNow.addingTimeInterval(-3600)))
       && dayFiles.allSatisfy { $0.count == "2027-01-15.jsonl".count && $0.hasSuffix(".jsonl") },
       "one jsonl file per day")
-let digest = reread.digest(before: historyNow)
+let digest = reread.digest(before: historyNow, calendar: utc)
 check(digest == """
-      - Heard: Define ganache. And give the ratios.
+      - (today) Heard: Define ganache. And give the ratios.
         Answered: Ganache is chocolate and cream. - One to one.
-      - Heard: what is your name
+      - (today) Heard: what is your name
         Answered: My name is latest.
-      - Heard: Our restaurant is called Blue Door.
-      """, "digest: newest first, one per question, earlier pieces dropped, older than 7 days left out")
+      - (today) Heard: Our restaurant is called Blue Door.
+      - (yesterday) Heard: Have you worked with fish?
+        Answered: Yes.
+      - (2 days ago) Heard: We are Red Oak.
+        Answered: I see.
+      """, "digest: newest first with its day, one per question, earlier pieces dropped, older than 7 days left out")
 check(!reread.digest(before: historyNow.addingTimeInterval(-605)).contains("And give the ratios"),
       "digest leaves out what was logged since the current question started")
 for n in 1...40 {
     reread.add(heardAt(Double(100 - n), "Question number \(n)?", String(repeating: "long answer ", count: 80)))
 }
-let capped = reread.digest(before: historyNow)
-check(capped.count <= HistoryStore.digestLimit && capped.hasPrefix("- Heard: Question number 40?")
+let capped = reread.digest(before: historyNow, calendar: utc)
+check(capped.count <= HistoryStore.digestLimit && capped.hasPrefix("- (today) Heard: Question number 40?")
       && !capped.contains("Question number 1?") && capped.contains("…"), "digest is capped, newest kept, long answers cut")
 let remembering = Prompt.user(history: [], utterance: "What is the restaurant called?", memory: digest, now: historyNow)
 check(remembering.contains("<history>\n" + Prompt.historyNote + "\n" + digest + "\n</history>")

@@ -584,10 +584,11 @@ enum Prompt {
 
     /// Sent with the digest of past sessions (`HistoryStore.digest`), only when there is one.
     static let historyNote = """
-    Heard and answered before, newest first. Background only: do not answer these lines. Stay consistent with \
-    the answers given, and use a detail heard here (such as the restaurant or position named) when it is asked \
-    about. What others said about their restaurant or job is theirs, never the user's own experience. The \
-    profile and knowledge base win when they differ.
+    Heard and answered before, newest first, each with its day. Background only: do not answer these lines. Stay \
+    consistent with the answers given. The place the user is applying to (restaurant or company name, position, \
+    its details) comes only from "(today)" lines or the recent conversation. Never use one from an earlier day: \
+    say [company] or speak generally. What others said about their place is never the user's own experience. \
+    The profile and knowledge base win.
     """
 
     static func user(history: [Heard], utterance: String, previous: Exchange? = nil, memory: String = "",

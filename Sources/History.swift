@@ -13,7 +13,7 @@ final class HistoryStore {
 
     static let days = 7
     /// Characters of digest items; with the note around them the prompt block stays under 3,000.
-    static let digestLimit = 2600
+    static let digestLimit = 2500
 
     /// The last `days` of the log, oldest first.
     private(set) var entries: [Entry]
@@ -24,6 +24,11 @@ final class HistoryStore {
         self.directory = directory
         let oldest = Self.fileName(for: now.addingTimeInterval(-Double(Self.days) * 86_400))
         let names = (try? FileManager.default.contentsOfDirectory(atPath: directory.path)) ?? []
+        // Days that have left the digest window are deleted; only files named by this store.
+        let expired = names.filter {
+            $0 < oldest && $0.range(of: #"^\d{4}-\d{2}-\d{2}\.jsonl$"#, options: .regularExpression) != nil
+        }
+        queue.async { expired.forEach { try? FileManager.default.removeItem(at: directory.appendingPathComponent($0)) } }
         let decoder = JSONDecoder()
         decoder.dateDecodingStrategy = .iso8601
         entries = names.filter { $0.hasSuffix(".jsonl") && $0 >= oldest }.sorted().flatMap { name -> [Entry] in
@@ -68,9 +73,9 @@ final class HistoryStore {
     /// Waits for pending writes.
     func flush() { queue.sync {} }
 
-    /// Newest first: one item per question from the last `days`, at most `digestLimit` characters.
+    /// Newest first: one item per question from the last `days`, each with its day, at most `digestLimit` characters.
     /// Entries logged since `questionStart` answered pieces of the question being asked now: left out.
-    func digest(before questionStart: Date) -> String {
+    func digest(before questionStart: Date, calendar: Calendar = .current) -> String {
         let oldest = questionStart.addingTimeInterval(-Double(Self.days) * 86_400)
         var kept: [(key: String, time: Date)] = []
         var text = ""
@@ -81,7 +86,10 @@ final class HistoryStore {
             if kept.contains(where: { $0.key == key || ($0.key.contains(key) && $0.time.timeIntervalSince(entry.time) < 60) }) {
                 continue
             }
-            var item = "- Heard: " + Self.clip(entry.heard, to: 300)
+            let age = calendar.dateComponents([.day], from: calendar.startOfDay(for: entry.time),
+                                              to: calendar.startOfDay(for: questionStart)).day ?? 0
+            let day = age == 0 ? "today" : age == 1 ? "yesterday" : "\(age) days ago"
+            var item = "- (\(day)) Heard: " + Self.clip(entry.heard, to: 300)
             if !entry.answerEN.isEmpty { item += "\n  Answered: " + Self.clip(entry.answerEN, to: 400) }
             if text.count + item.count + 1 > Self.digestLimit { break }
             kept.append((key, entry.time))
