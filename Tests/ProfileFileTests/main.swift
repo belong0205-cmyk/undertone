@@ -70,6 +70,23 @@ MainActor.assumeIsolated {
     check(ProfileFile.isProfileFile(URL(fileURLWithPath: "/tmp/Hồ sơ Tuyết.JSON")), "a .json profile is a profile file")
     check(!ProfileFile.isProfileFile(URL(fileURLWithPath: "/tmp/CV Nguyễn Thị Ánh Tuyết.docx")), "a Word CV is not")
 
+    // History through AppState (no Claude key, so no request): final utterances are logged, fillers are not,
+    // and "Xoá lịch sử" removes the folder.
+    let listener = freshState("history")
+    listener.transcriber.onUtterance?(UUID(), "Our restaurant is called Blue Door.", true)
+    listener.transcriber.onUtterance?(UUID(), "Um.", true)
+    let folder = dir.appendingPathComponent("history/history")
+    var saved = HistoryStore(directory: folder)
+    for _ in 0..<50 where saved.entries.isEmpty { // written off the main thread
+        usleep(20_000)
+        saved = HistoryStore(directory: folder)
+    }
+    check(saved.entries.map(\.heard) == ["Our restaurant is called Blue Door."] && saved.entries.first?.answerEN == "",
+          "a heard utterance is logged next to the profiles file, a filler is not")
+    listener.clearHistory()
+    for _ in 0..<50 where FileManager.default.fileExists(atPath: folder.path) { usleep(20_000) }
+    check(!FileManager.default.fileExists(atPath: folder.path), "clearHistory removes the history folder")
+
     try? FileManager.default.removeItem(at: dir)
     for suite in suites { UserDefaults.standard.removePersistentDomain(forName: suite) }
 }

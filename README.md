@@ -44,6 +44,7 @@ Mỗi lần build lại, chữ ký app thay đổi nên macOS có thể hỏi qu
 |---|---|
 | Tạm dừng / nghe tiếp | Bấm chấm tròn ở góc trên (xanh = đang nghe) |
 | API key, bối cảnh cho AI, độ hiện, xoá hội thoại, thoát | Bấm ⚙ |
+| Lịch sử nghe và trả lời (lưu trên máy, AI dùng lại 7 ngày gần nhất) | `~/Library/Application Support/Undertone/history/`, xoá bằng ⚙ › Xoá lịch sử |
 | Di chuyển cửa sổ | Kéo thanh tiêu đề |
 | Đổi kích thước | Kéo mép cửa sổ |
 
@@ -91,6 +92,7 @@ và tạo lại `Resources/AppIcon.icns`.
 | `Sources/CulinaryTerms.swift` | Thuật ngữ bếp gửi cho Soniox và lời dặn cho Claude |
 | `Sources/ClaudeClient.swift` | Gọi Claude API (streaming), prompt dịch + gợi ý, cache kho kiến thức |
 | `Sources/KnowledgeBase.swift`, `Knowledge/` | Kho kiến thức SIT30821 gửi kèm prompt (có cache) |
+| `Sources/History.swift` | Lưu nội dung nghe được + câu trả lời, gộp thành bản tóm tắt cho lượt sau |
 | `Sources/AppState.swift` | Trạng thái app, mỗi hàng = một câu |
 | `Sources/Views.swift`, `Components.swift` | Giao diện 2 cột, design tokens |
 | `Sources/OverlayPanel.swift` | Cửa sổ nổi, chống chụp/chia sẻ |

@@ -473,6 +473,11 @@ private struct SettingsCard: View {
                     state.showSettings = false
                 }
                 Spacer()
+                TextAction(title: "Xoá lịch sử", color: Theme.textSecondary) {
+                    state.clearHistory()
+                    state.showSettings = false
+                }
+                Spacer()
                 TextAction(title: "Thoát", color: Theme.danger) { NSApp.terminate(nil) }
             }
         }

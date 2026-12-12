@@ -432,5 +432,55 @@ for (heard, early) in [("Explain salad dressing emulsification.", true),
     check(Prompt.isEarlySendable(heard) == early, (early ? "early send: " : "no early send: ") + heard)
 }
 
+// Session history: written to real files, read back, and turned into the digest for the next answer.
+let historyDir = FileManager.default.temporaryDirectory.appendingPathComponent("undertone-history-\(UUID().uuidString)")
+let historyNow = Date(timeIntervalSince1970: 1_800_000_000)
+func heardAt(_ secondsAgo: Double, _ heard: String, _ answer: String = "") -> HistoryStore.Entry {
+    HistoryStore.Entry(time: historyNow.addingTimeInterval(-secondsAgo), heard: heard, answerEN: answer,
+                       answerVI: answer.isEmpty ? "" : "Trả lời")
+}
+let written = HistoryStore(directory: historyDir, now: historyNow)
+let logged = [
+    heardAt(8 * 86_400, "Too old to matter.", "Old."),
+    heardAt(2 * 86_400, "What is your name?", "My name is first."),
+    heardAt(3600, "Our restaurant is called Blue Door."),
+    heardAt(1800, "what is your name", "My name is latest."),
+    heardAt(610, "Define ganache.", "Ganache is chocolate."),
+    heardAt(600, "Define ganache. And give the ratios.", "Ganache is chocolate and cream.\n- One to one."),
+]
+logged.forEach(written.add)
+written.flush()
+let reread = HistoryStore(directory: historyDir, now: historyNow)
+check(reread.entries == Array(logged.dropFirst()), "history reads back the last 7 days, oldest first")
+let dayFiles = (try? FileManager.default.contentsOfDirectory(atPath: historyDir.path))?.sorted() ?? []
+check(dayFiles.contains(HistoryStore.fileName(for: historyNow.addingTimeInterval(-3600)))
+      && dayFiles.allSatisfy { $0.count == "2027-01-15.jsonl".count && $0.hasSuffix(".jsonl") },
+      "one jsonl file per day")
+let digest = reread.digest(before: historyNow)
+check(digest == """
+      - Heard: Define ganache. And give the ratios.
+        Answered: Ganache is chocolate and cream. - One to one.
+      - Heard: what is your name
+        Answered: My name is latest.
+      - Heard: Our restaurant is called Blue Door.
+      """, "digest: newest first, one per question, earlier pieces dropped, older than 7 days left out")
+check(!reread.digest(before: historyNow.addingTimeInterval(-605)).contains("And give the ratios"),
+      "digest leaves out what was logged since the current question started")
+for n in 1...40 {
+    reread.add(heardAt(Double(100 - n), "Question number \(n)?", String(repeating: "long answer ", count: 80)))
+}
+let capped = reread.digest(before: historyNow)
+check(capped.count <= HistoryStore.digestLimit && capped.hasPrefix("- Heard: Question number 40?")
+      && !capped.contains("Question number 1?") && capped.contains("…"), "digest is capped, newest kept, long answers cut")
+let remembering = Prompt.user(history: [], utterance: "What is the restaurant called?", memory: digest, now: historyNow)
+check(remembering.contains("<history>\n" + Prompt.historyNote + "\n" + digest + "\n</history>")
+      && Prompt.historyNote.count + capped.count + 30 <= 3000, "digest goes into the message, block under 3,000 characters")
+check(!Prompt.user(history: [], utterance: "Hi there.", now: historyNow).contains("<history>"),
+      "no history block without history")
+reread.clear()
+reread.flush()
+check(!FileManager.default.fileExists(atPath: historyDir.path) && reread.entries.isEmpty
+      && HistoryStore(directory: historyDir, now: historyNow).entries.isEmpty, "clear history removes the files")
+
 print(failures == 0 ? "ALL PASSED" : "\(failures) FAILED")
 exit(failures == 0 ? 0 : 1)

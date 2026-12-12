@@ -70,6 +70,8 @@ final class AppState: ObservableObject {
     let meter = AudioMeter()
     private let defaults: UserDefaults
     private let profilesURL: URL
+    /// What was heard and answered, in "history" next to the profiles file.
+    private let memory: HistoryStore
     // Internal (not private) so the latency harness can stop the tap and feed recorded speech instead.
     let capture = SystemAudioCapture()
     let transcriber = SonioxTranscriber()
@@ -97,6 +99,7 @@ final class AppState: ObservableObject {
     init(defaults: UserDefaults = .standard, profilesURL: URL = ProfileStore.defaultURL) {
         self.defaults = defaults
         self.profilesURL = profilesURL
+        memory = HistoryStore(directory: profilesURL.deletingLastPathComponent().appendingPathComponent("history"))
         apiKey = defaults.string(forKey: "apiKey") ?? ""
         let savedSonioxKey = defaults.string(forKey: "sonioxKey") ?? ""
         sonioxKey = savedSonioxKey.isEmpty ? Self.bundledSonioxKey : savedSonioxKey
@@ -432,6 +435,17 @@ final class AppState: ObservableObject {
         rows.removeAll()
     }
 
+    // MARK: - History
+
+    func clearHistory() {
+        memory.clear()
+    }
+
+    private func remember(_ row: Row) {
+        memory.add(.init(time: Date(), heard: row.question.isEmpty ? row.english : row.question,
+                         answerEN: row.answerEnglish, answerVI: row.answerVietnamese))
+    }
+
     // MARK: - Translation and answers
 
     private func receive(_ id: UUID, text: String, isFinal: Bool) {
@@ -543,11 +557,13 @@ final class AppState: ObservableObject {
             rows[index].answerEnglish = fixed.answer
             rows[index].answerVietnamese = fixed.vietnamese
             clearReplaced(by: id)
+            remember(rows[index])
             log("fixed answer #\(DebugLog.tag(id)), no Claude call")
             return
         }
-        guard hasAPIKey else { return } // fixed answers above need no key
-        let message = Prompt.user(history: Array(pieces[..<first].suffix(10)), utterance: question, previous: previous)
+        guard hasAPIKey else { return remember(rows[index]) } // fixed answers above need no key
+        let message = Prompt.user(history: Array(pieces[..<first].suffix(10)), utterance: question, previous: previous,
+                                  memory: memory.digest(before: pieces[first].start))
         let profile = activeProfile?.promptBlock
         let client = ClaudeClient(apiKey: trimmedKey)
         lastAPIUse = Date()
@@ -603,10 +619,13 @@ final class AppState: ObservableObject {
 
     private func finish(_ id: UUID) {
         tasks[id] = nil
-        staleAnswer.remove(id) // a failed re-ask leaves the old answers in place
+        let stale = staleAnswer.remove(id) != nil // a failed re-ask leaves the old answers in place
         replaces[id] = nil
         if let index = rows.firstIndex(where: { $0.id == id }) {
             rows[index].isProcessing = false
+            var heard = rows[index]
+            if stale { (heard.answerEnglish, heard.answerVietnamese) = ("", "") } // it answered an older wording
+            remember(heard)
             log("vi #\(DebugLog.tag(id)): \(rows[index].vietnamese) | answer: \(rows[index].answerEnglish.isEmpty ? "-" : rows[index].answerEnglish)")
         }
     }

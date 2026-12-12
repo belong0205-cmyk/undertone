@@ -582,9 +582,20 @@ enum Prompt {
         return last.exchange
     }
 
-    static func user(history: [Heard], utterance: String, previous: Exchange? = nil,
+    /// Sent with the digest of past sessions (`HistoryStore.digest`), only when there is one.
+    static let historyNote = """
+    Heard and answered before, newest first. Background only: do not answer these lines. Stay consistent with \
+    the answers given, and use a detail heard here (such as the restaurant or position named) when it is asked \
+    about. What others said about their restaurant or job is theirs, never the user's own experience. The \
+    profile and knowledge base win when they differ.
+    """
+
+    static func user(history: [Heard], utterance: String, previous: Exchange? = nil, memory: String = "",
                      now: Date = Date(), timeZone: TimeZone = .current) -> String {
         var message = "<today>\(today(now, in: timeZone, withWeekday: namesDay(utterance)))</today>\n\n"
+        if !memory.isEmpty {
+            message += "<history>\n\(historyNote)\n\(memory)\n</history>\n\n"
+        }
         if !history.isEmpty {
             let lines = history.map { "[\(max(0, Int(now.timeIntervalSince($0.end).rounded()))) s ago] \($0.text)" }
             message += "<recent_conversation>\n\(lines.joined(separator: "\n"))\n</recent_conversation>\n\n"
