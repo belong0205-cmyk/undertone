@@ -15,6 +15,8 @@ final class HistoryStore {
     static let days = 35
     /// Characters of digest items; with the note around them the prompt block stays under 3,000.
     static let digestLimit = 2500
+    /// Of those, held for related earlier days, so a talkative today cannot push them all out.
+    static let earlierShare = 800
 
     /// An entry with what matching needs, worked out once when it is read or added.
     private struct Stored {
@@ -98,7 +100,7 @@ final class HistoryStore {
 
     /// What to send along with `question`, at most `digestLimit` characters, one item per question, each with
     /// its day: today's entries first, newest first; then, from the earlier days, only those sharing a keyword
-    /// with `question`, most shared first. Entries logged since `questionStart` answered pieces of the question
+    /// with `question`, most shared first, which get at least `earlierShare` of the room when there are any. Entries logged since `questionStart` answered pieces of the question
     /// being asked now: left out.
     func digest(before questionStart: Date, question: String = "", calendar: Calendar = .current) -> String {
         let oldest = questionStart.addingTimeInterval(-Double(Self.days) * 86_400)
@@ -123,19 +125,33 @@ final class HistoryStore {
             recent.append(item)
             return true
         }
-        let earlier = unique.filter { $0.item.entry.time < today }
-            .sorted { ($0.score, $0.item.entry.time) > ($1.score, $1.item.entry.time) }
-        var text = ""
-        for candidate in unique.filter({ $0.item.entry.time >= today }) + earlier {
+        func line(_ candidate: (item: Stored, score: Int)) -> String {
             let entry = candidate.item.entry
             let age = calendar.dateComponents([.day], from: calendar.startOfDay(for: entry.time), to: today).day ?? 0
             let day = age == 0 ? "today" : age == 1 ? "yesterday" : "\(age) days ago"
-            var line = "- (\(day)) Heard: " + Self.clip(entry.heard, to: 300)
-            if !entry.answerEN.isEmpty { line += "\n  Answered: " + Self.clip(entry.answerEN, to: 400) }
-            if text.count + line.count + 1 > Self.digestLimit { break }
-            text += (text.isEmpty ? "" : "\n") + line
+            let heard = "- (\(day)) Heard: " + Self.clip(entry.heard, to: 300)
+            return entry.answerEN.isEmpty ? heard : heard + "\n  Answered: " + Self.clip(entry.answerEN, to: 400)
         }
-        return text
+        let todays = unique.filter { $0.item.entry.time >= today }.lazy.map(line)
+        let earlier = unique.filter { $0.item.entry.time < today }
+            .sorted { ($0.score, $0.item.entry.time) > ($1.score, $1.item.entry.time) }.lazy.map(line)
+        // Today may use what the earlier days do not need of their share; they then take all that is left.
+        let held = Self.fitting(earlier, in: Self.earlierShare).size
+        let first = Self.fitting(todays, in: Self.digestLimit - held)
+        let rest = Self.fitting(earlier, in: Self.digestLimit - first.size)
+        return (first.lines + rest.lines).joined(separator: "\n")
+    }
+
+    /// The leading lines that fit in `budget` characters, line breaks counted.
+    private static func fitting(_ lines: some Sequence<String>, in budget: Int) -> (lines: [String], size: Int) {
+        var taken: [String] = []
+        var size = 0
+        for line in lines {
+            if size + line.count + 1 > budget { break }
+            taken.append(line)
+            size += line.count + 1
+        }
+        return (taken, size)
     }
 
     private static func split(_ text: String) -> [String] {

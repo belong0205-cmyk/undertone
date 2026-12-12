@@ -491,12 +491,18 @@ check(HistoryStore.keywords("What is the food you like to cook?").isEmpty
           == "- (today) Heard: Good morning, chef.", "common words alone match nothing from earlier days")
 check(!reread.digest(before: historyNow.addingTimeInterval(-605)).contains("And give the ratios"),
       "digest leaves out what was logged since the current question started")
-reread.add(heardAt(3 * 86_400, "Question about long answers from before?", "Old long answer."))
+reread.add(heardAt(3 * 86_400, "Question about long answers from before?",
+                   String(repeating: "old reply ", count: 80)))
 for n in 1...40 {
     reread.add(heardAt(Double(100 - n), "Question number \(n)?", String(repeating: "long answer ", count: 80)))
 }
 let capped = reread.digest(before: historyNow, question: "Question about long answers?", calendar: utc)
-check(!capped.contains("from before"), "today's entries come before related older ones when the cap is full")
+check(capped.contains("- (3 days ago) Heard: Question about long answers from before?")
+      && capped.range(of: "Question number 40?")!.lowerBound < capped.range(of: "from before")!.lowerBound,
+      "a full today still leaves room for a related older entry, after today's")
+let unrelated = reread.digest(before: historyNow, question: "How do you make stock?", calendar: utc)
+check(!unrelated.contains("from before") && unrelated.components(separatedBy: "(today)").count
+      > capped.components(separatedBy: "(today)").count, "with nothing related, today uses the whole cap")
 check(capped.count <= HistoryStore.digestLimit && capped.hasPrefix("- (today) Heard: Question number 40?")
       && !capped.contains("Question number 1?") && capped.contains("…"), "digest is capped, newest kept, long answers cut")
 let remembering = Prompt.user(history: [], utterance: "What is the restaurant called?", memory: digest, now: historyNow)
