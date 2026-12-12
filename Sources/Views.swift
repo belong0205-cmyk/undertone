@@ -195,7 +195,7 @@ private struct TimelineRow: View {
     let translating: Bool
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 6) {
+        VStack(alignment: .leading, spacing: 8) {
             Columns(inset: Theme.inset) {
                 if !row.vietnamese.isEmpty {
                     Text(row.vietnamese).utterance(color: Theme.textPrimary)
@@ -203,7 +203,13 @@ private struct TimelineRow: View {
                     PendingDots()
                 }
             } right: {
-                Text(row.english).utterance(color: row.isFinal ? Theme.textSecondary : Theme.textTertiary)
+                Text(row.english).utterance(color: row.isFinal ? Theme.textPrimary : Theme.textSecondary)
+            }
+            .padding(.vertical, 6)
+            .background {
+                RoundedRectangle(cornerRadius: 8, style: .continuous)
+                    .fill(isNewest ? Theme.heardFillNewest : Theme.heardFill)
+                    .padding(.horizontal, Theme.edge)
             }
             if !row.answerEnglish.isEmpty {
                 if let pairs = PairedAnswer.pairs(vietnamese: row.answerVietnamese, english: row.answerEnglish,
@@ -317,7 +323,7 @@ private struct UtteranceStyle: ViewModifier {
 
     func body(content: Content) -> some View {
         content
-            .font(.system(size: Theme.bodySize * textScale))
+            .font(.system(size: Theme.bodySize * textScale, weight: .semibold))
             .foregroundStyle(color)
             .lineSpacing(3)
             .textSelection(.enabled)

@@ -14,6 +14,10 @@ enum Theme {
     static let danger = Color(red: 1.00, green: 0.42, blue: 0.40)
     static let warning = Color(red: 1.00, green: 0.72, blue: 0.35)
 
+    // What was heard, tinted so it stands apart from the answers below it
+    static let heardFill = accent.opacity(0.10)
+    static let heardFillNewest = accent.opacity(0.17)
+
     // Answer cards
     static let dot = Color.white.opacity(0.30)
     static let answerFill = Color.black.opacity(0.22)
