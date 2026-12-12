@@ -441,7 +441,7 @@ func heardAt(_ secondsAgo: Double, _ heard: String, _ answer: String = "") -> Hi
 }
 let written = HistoryStore(directory: historyDir, now: historyNow)
 let logged = [
-    heardAt(8 * 86_400, "Too old to matter.", "Old."),
+    heardAt(36 * 86_400, "Too old to matter.", "Old."),
     heardAt(2 * 86_400, "What is your name?", "My name is first."),
     heardAt(2 * 86_400, "We are Red Oak.", "I see."),
     heardAt(86_400, "Have you worked with fish?", "Yes."),
@@ -453,11 +453,11 @@ let logged = [
 logged.forEach(written.add)
 written.flush()
 let reread = HistoryStore(directory: historyDir, now: historyNow)
-check(reread.entries == Array(logged.dropFirst()), "history reads back the last 7 days, oldest first")
+check(reread.entries == Array(logged.dropFirst()), "history reads back the last 35 days, oldest first")
 reread.flush()
-let expiredFile = HistoryStore.fileName(for: historyNow.addingTimeInterval(-8 * 86_400))
+let expiredFile = HistoryStore.fileName(for: historyNow.addingTimeInterval(-36 * 86_400))
 check(!FileManager.default.fileExists(atPath: historyDir.appendingPathComponent(expiredFile).path),
-      "a day file older than 7 days is deleted at launch")
+      "a day file older than 35 days is deleted at launch")
 var utc = Calendar(identifier: .gregorian)
 utc.timeZone = TimeZone(identifier: "UTC")!
 let dayFiles = (try? FileManager.default.contentsOfDirectory(atPath: historyDir.path))?.sorted() ?? []
@@ -471,17 +471,32 @@ check(digest == """
       - (today) Heard: what is your name
         Answered: My name is latest.
       - (today) Heard: Our restaurant is called Blue Door.
-      - (yesterday) Heard: Have you worked with fish?
-        Answered: Yes.
-      - (2 days ago) Heard: We are Red Oak.
-        Answered: I see.
-      """, "digest: newest first with its day, one per question, earlier pieces dropped, older than 7 days left out")
+      """, "digest without a related question: today only, newest first, one per question, earlier pieces dropped")
+let past = HistoryStore(directory: historyDir.appendingPathComponent("past"), now: historyNow)
+[heardAt(34 * 86_400, "How do you prepare the fish section?", "I clean the boards and ice the fish."),
+ heardAt(20 * 86_400, "Which fishes have you filleted?", "Salmon and snapper."),
+ heardAt(10 * 86_400, "How do you make ganache?", "Chocolate and cream."),
+ heardAt(2 * 86_400, "We are Red Oak.", "I see."),
+ heardAt(60, "Good morning, chef.")].forEach(past.add)
+let related = past.digest(before: historyNow, question: "Can you run the fish section?", calendar: utc)
+check(related == """
+      - (today) Heard: Good morning, chef.
+      - (34 days ago) Heard: How do you prepare the fish section?
+        Answered: I clean the boards and ice the fish.
+      - (20 days ago) Heard: Which fishes have you filleted?
+        Answered: Salmon and snapper.
+      """, "digest: today always, then only related days, most shared keywords first")
+check(HistoryStore.keywords("What is the food you like to cook?").isEmpty
+      && past.digest(before: historyNow, question: "What do you like to cook?", calendar: utc)
+          == "- (today) Heard: Good morning, chef.", "common words alone match nothing from earlier days")
 check(!reread.digest(before: historyNow.addingTimeInterval(-605)).contains("And give the ratios"),
       "digest leaves out what was logged since the current question started")
+reread.add(heardAt(3 * 86_400, "Question about long answers from before?", "Old long answer."))
 for n in 1...40 {
     reread.add(heardAt(Double(100 - n), "Question number \(n)?", String(repeating: "long answer ", count: 80)))
 }
-let capped = reread.digest(before: historyNow, calendar: utc)
+let capped = reread.digest(before: historyNow, question: "Question about long answers?", calendar: utc)
+check(!capped.contains("from before"), "today's entries come before related older ones when the cap is full")
 check(capped.count <= HistoryStore.digestLimit && capped.hasPrefix("- (today) Heard: Question number 40?")
       && !capped.contains("Question number 1?") && capped.contains("…"), "digest is capped, newest kept, long answers cut")
 let remembering = Prompt.user(history: [], utterance: "What is the restaurant called?", memory: digest, now: historyNow)

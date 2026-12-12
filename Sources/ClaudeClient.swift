@@ -584,7 +584,7 @@ enum Prompt {
 
     /// Sent with the digest of past sessions (`HistoryStore.digest`), only when there is one.
     static let historyNote = """
-    Heard and answered before, newest first, each with its day. Background only: do not answer these lines. Stay \
+    Heard and answered before, today's first, each with its day. Background only: do not answer these lines. Stay \
     consistent with the answers given. The place the user is applying to (restaurant or company name, position, \
     its details) comes only from "(today)" lines or the recent conversation. Never use one from an earlier day: \
     say [company] or speak generally. What others said about their place is never the user's own experience. \

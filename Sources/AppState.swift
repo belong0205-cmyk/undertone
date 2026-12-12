@@ -563,7 +563,7 @@ final class AppState: ObservableObject {
         }
         guard hasAPIKey else { return remember(rows[index]) } // fixed answers above need no key
         let message = Prompt.user(history: Array(pieces[..<first].suffix(10)), utterance: question, previous: previous,
-                                  memory: memory.digest(before: pieces[first].start))
+                                  memory: memory.digest(before: pieces[first].start, question: question))
         let profile = activeProfile?.promptBlock
         let client = ClaudeClient(apiKey: trimmedKey)
         lastAPIUse = Date()

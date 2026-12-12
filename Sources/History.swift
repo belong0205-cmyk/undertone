@@ -11,37 +11,59 @@ final class HistoryStore {
         var answerVI = ""
     }
 
-    static let days = 7
+    /// Kept on disk this long, then deleted at launch.
+    static let days = 35
     /// Characters of digest items; with the note around them the prompt block stays under 3,000.
     static let digestLimit = 2500
 
-    /// The last `days` of the log, oldest first.
-    private(set) var entries: [Entry]
+    /// An entry with what matching needs, worked out once when it is read or added.
+    private struct Stored {
+        let entry: Entry
+        let key: String
+        let words: Set<String>
+
+        init(_ entry: Entry) {
+            self.entry = entry
+            key = " " + HistoryStore.split(entry.heard).joined(separator: " ") + " "
+            words = HistoryStore.keywords(entry.heard + " " + entry.answerEN)
+        }
+    }
+
+    /// Oldest first. Confined to `queue`, whose first job reads the files, so launch does not wait for them.
+    private var stored: [Stored] = []
     private let directory: URL
     private let queue = DispatchQueue(label: "undertone.history", qos: .utility)
 
     init(directory: URL, now: Date = Date()) {
         self.directory = directory
+        queue.async { [self] in load(now: now) }
+    }
+
+    /// The last `days` of the log, oldest first.
+    var entries: [Entry] { queue.sync { stored.map(\.entry) } }
+
+    private func load(now: Date) {
         let oldest = Self.fileName(for: now.addingTimeInterval(-Double(Self.days) * 86_400))
         let names = (try? FileManager.default.contentsOfDirectory(atPath: directory.path)) ?? []
-        // Days that have left the digest window are deleted; only files named by this store.
-        let expired = names.filter {
-            $0 < oldest && $0.range(of: #"^\d{4}-\d{2}-\d{2}\.jsonl$"#, options: .regularExpression) != nil
+        // Days that have left the window are deleted; only files named by this store.
+        for name in names
+        where name < oldest && name.range(of: #"^\d{4}-\d{2}-\d{2}\.jsonl$"#, options: .regularExpression) != nil {
+            try? FileManager.default.removeItem(at: directory.appendingPathComponent(name))
         }
-        queue.async { expired.forEach { try? FileManager.default.removeItem(at: directory.appendingPathComponent($0)) } }
         let decoder = JSONDecoder()
         decoder.dateDecodingStrategy = .iso8601
-        entries = names.filter { $0.hasSuffix(".jsonl") && $0 >= oldest }.sorted().flatMap { name -> [Entry] in
+        stored = names.filter { $0.hasSuffix(".jsonl") && $0 >= oldest }.sorted().flatMap { name -> [Stored] in
             let text = (try? String(contentsOf: directory.appendingPathComponent(name), encoding: .utf8)) ?? ""
             // A line cut off by a crash is skipped, not fatal.
-            return text.split(separator: "\n").compactMap { try? decoder.decode(Entry.self, from: Data($0.utf8)) }
+            return text.split(separator: "\n").compactMap {
+                (try? decoder.decode(Entry.self, from: Data($0.utf8))).map(Stored.init)
+            }
         }
     }
 
     func add(_ entry: Entry) {
-        entries.append(entry)
-        let directory = directory
-        queue.async {
+        queue.async { [self] in
+            stored.append(Stored(entry))
             let encoder = JSONEncoder()
             encoder.dateEncodingStrategy = .iso8601
             encoder.outputFormatting = [.sortedKeys, .withoutEscapingSlashes]
@@ -65,38 +87,85 @@ final class HistoryStore {
     }
 
     func clear() {
-        entries = []
-        let directory = directory
-        queue.async { try? FileManager.default.removeItem(at: directory) }
+        queue.async { [self] in
+            stored = []
+            try? FileManager.default.removeItem(at: directory)
+        }
     }
 
     /// Waits for pending writes.
     func flush() { queue.sync {} }
 
-    /// Newest first: one item per question from the last `days`, each with its day, at most `digestLimit` characters.
-    /// Entries logged since `questionStart` answered pieces of the question being asked now: left out.
-    func digest(before questionStart: Date, calendar: Calendar = .current) -> String {
+    /// What to send along with `question`, at most `digestLimit` characters, one item per question, each with
+    /// its day: today's entries first, newest first; then, from the earlier days, only those sharing a keyword
+    /// with `question`, most shared first. Entries logged since `questionStart` answered pieces of the question
+    /// being asked now: left out.
+    func digest(before questionStart: Date, question: String = "", calendar: Calendar = .current) -> String {
         let oldest = questionStart.addingTimeInterval(-Double(Self.days) * 86_400)
-        var kept: [(key: String, time: Date)] = []
-        var text = ""
-        for entry in entries.reversed() where entry.time < questionStart && entry.time >= oldest {
-            let words = entry.heard.lowercased().split { !$0.isLetter && !$0.isNumber }
-            let key = " " + words.joined(separator: " ") + " "
-            // The same question again, or an earlier piece of a longer one heard within a minute.
-            if kept.contains(where: { $0.key == key || ($0.key.contains(key) && $0.time.timeIntervalSince(entry.time) < 60) }) {
-                continue
+        let today = calendar.startOfDay(for: questionStart)
+        let asked = Self.keywords(question)
+        let candidates = queue.sync {
+            stored.reversed().compactMap { item -> (item: Stored, score: Int)? in
+                let time = item.entry.time
+                guard time < questionStart, time >= oldest else { return nil }
+                let score = asked.intersection(item.words).count
+                return time >= today || score > 0 ? (item, score) : nil
             }
-            let age = calendar.dateComponents([.day], from: calendar.startOfDay(for: entry.time),
-                                              to: calendar.startOfDay(for: questionStart)).day ?? 0
+        }
+        // Newest first: drop the same question again, and an earlier piece of a longer one heard within a minute.
+        var seen: Set<String> = []
+        var recent: [Stored] = []
+        let unique = candidates.filter { candidate in
+            let item = candidate.item
+            recent.removeAll { $0.entry.time.timeIntervalSince(item.entry.time) >= 60 }
+            guard !seen.contains(item.key), !recent.contains(where: { $0.key.contains(item.key) }) else { return false }
+            seen.insert(item.key)
+            recent.append(item)
+            return true
+        }
+        let earlier = unique.filter { $0.item.entry.time < today }
+            .sorted { ($0.score, $0.item.entry.time) > ($1.score, $1.item.entry.time) }
+        var text = ""
+        for candidate in unique.filter({ $0.item.entry.time >= today }) + earlier {
+            let entry = candidate.item.entry
+            let age = calendar.dateComponents([.day], from: calendar.startOfDay(for: entry.time), to: today).day ?? 0
             let day = age == 0 ? "today" : age == 1 ? "yesterday" : "\(age) days ago"
-            var item = "- (\(day)) Heard: " + Self.clip(entry.heard, to: 300)
-            if !entry.answerEN.isEmpty { item += "\n  Answered: " + Self.clip(entry.answerEN, to: 400) }
-            if text.count + item.count + 1 > Self.digestLimit { break }
-            kept.append((key, entry.time))
-            text += (text.isEmpty ? "" : "\n") + item
+            var line = "- (\(day)) Heard: " + Self.clip(entry.heard, to: 300)
+            if !entry.answerEN.isEmpty { line += "\n  Answered: " + Self.clip(entry.answerEN, to: 400) }
+            if text.count + line.count + 1 > Self.digestLimit { break }
+            text += (text.isEmpty ? "" : "\n") + line
         }
         return text
     }
+
+    private static func split(_ text: String) -> [String] {
+        text.lowercased().split { !$0.isLetter && !$0.isNumber }.map(String.init)
+    }
+
+    /// The words that say what a sentence is about, plural "s" dropped.
+    static func keywords(_ text: String) -> Set<String> {
+        Set(split(text).compactMap { word in
+            guard word.count > 2, !stopWords.contains(word) else { return nil }
+            var stem = word
+            if stem.count > 3, stem.hasSuffix("s"), !stem.hasSuffix("ss") {
+                stem.removeLast()
+                if stem.hasSuffix("she") || stem.hasSuffix("che") || stem.hasSuffix("sse") { stem.removeLast() }
+            }
+            return stopWords.contains(stem) ? nil : stem
+        })
+    }
+
+    /// Words too common in this kind of talk to tie two questions together.
+    private static let stopWords = Set("""
+    the and but for with from about into onto over under out off not nor you your yours our their his her its \
+    them they she him who whom whose what which why how when where can could would will should shall may might \
+    must are was were been being have has had does did done don doesn didn isn aren wasn won can't that this \
+    these those there here then than some any all each every other another more most much many few very just \
+    also only same own such too yes okay please thank thanks well now today tell give explain describe name list \
+    say said ask know think want need like get got make made use used using work working job take put see look \
+    keep one two three first second next last thing things way ways time day good best new different difference \
+    between before after during again question answer example kind type food cook cooking kitchen chef
+    """.split(whereSeparator: \.isWhitespace).map(String.init))
 
     /// One line, cut to `limit` characters.
     private static func clip(_ text: String, to limit: Int) -> String {
