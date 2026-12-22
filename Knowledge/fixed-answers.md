@@ -36,3 +36,22 @@ VI: Vùng nhiệt độ nguy hiểm là từ 5 đến 60 độ C. Vi khuẩn ph�
 A: It is for ready-to-eat food that has been out of the fridge, between 5 and 60 degrees. Under 2 hours, I can use it or put it back in the fridge. Between 2 and 4 hours, I must use it straight away. Over 4 hours, I throw it out.
 
 VI: Quy tắc này áp dụng cho thức ăn ăn liền đã để ngoài tủ lạnh, trong khoảng 5 đến 60 độ. Dưới 2 giờ, tôi có thể dùng hoặc cho lại vào tủ lạnh. Từ 2 đến 4 giờ, tôi phải dùng ngay. Quá 4 giờ, tôi bỏ đi.
+
+## Q: Name 4 sponge types and describe one key characteristic of each.
+- Name four sponge types and describe one key characteristic of each
+- Name 4 types of sponge and describe one key characteristic of each
+- Name four types of sponge and describe one key characteristic of each
+- Name 4 sponge types and describe one characteristic of each
+- Name four sponge types and describe one characteristic of each
+
+A:
+- Genoise: whole eggs and melted butter, fine and moist
+- Biscuit sponge: eggs separated, whites folded in, light and dry
+- Chiffon: oil and whipped whites, moist and tall
+- Angel food: egg whites only, white and airy
+
+VI:
+- Genoise: trứng nguyên quả và bơ chảy, mịn và ẩm
+- Biscuit sponge: tách trứng, trộn lòng trắng đánh bông vào, nhẹ và khô
+- Chiffon: dầu ăn và lòng trắng đánh bông, ẩm và cao
+- Angel food: chỉ dùng lòng trắng trứng, trắng và xốp nhẹ
