@@ -27,6 +27,13 @@
 - Pale roast chicken skin: oven too cool, wet skin, no fat on the skin, bird covered or crowded (steams). Fix: raise the heat or finish under the salamander, brush with butter; next time dry the skin.
 - 8 pieces: cut the skin between leg and body, pop the hip joint, remove the legs; split each at the knee (thigh, drumstick); remove the wings; cut out the backbone; split the breast in two. Sharp boning knife, yellow board, stable surface, sanitise after.
 - Juicy breast: brine, even thickness, cook to the safe core then rest (carry-over), baste, skin on; don't overcook.
+- Roast turkey: thaw in the fridge (about 24 hours per 2 kg). Truss it. Cook stuffing separately, or loose in the bird to 75°C. Roast at 160–180°C with the breast under foil, basting. Thigh 75°C, then rest 30 min.
+- Dry turkey breast: brine it, put butter under the skin, bard it (cover with bacon), cover with foil, use a lower oven, probe and do not overcook.
+- Carve turkey: remove the legs, split thigh and drumstick, cut the breast off the bone, then slice across the grain.
+- Quail: small (150–250 g). Spatchcock, marinate (lemon, garlic, herbs), barbecue skin-side down first, 4–5 min a side, to 75°C. One or two per serve.
+- Barbecue poultry: marinate in the fridge, never reuse raw marinade, medium heat, turn often, probe 75°C, clean tongs for cooked food.
+- Roulade: a boned, flat piece of breast or thigh spread with filling, rolled, tied, poached or roasted, then sliced (chicken, spinach, ricotta).
+- Giblets: neck, heart, gizzard, liver. Neck, heart and gizzard go in stock or gravy. Liver is fried or made into pâté; trim green spots; cook to 75°C.
 - Raw poultry dripped in the cool room: throw out any ready-to-eat food it touched, move the poultry to a covered tray on the bottom shelf, clean and sanitise shelves and floor, wash hands, record and report.
 - Portions: weigh to the standard recipe (e.g. 180–220 g breast, half or quarter bird).
 - Reheating poultry dishes: I reheat once only and fast. I use the oven, stove or microwave, never a bain-marie. I heat it to 75°C in the centre (Code: ≥60°C within 2 hours). I stir and probe it. I serve it at once or hold it ≥60°C. I throw out what is left.
@@ -69,6 +76,10 @@ Highest risk, because surface bacteria are mixed all through it. I use it within
 - Spoilage — reject or discard: slimy or sticky surface, sour or off smell, grey-green colour, swollen or leaking vacuum packs, above 5°C on delivery, past use-by.
 - Pork belly: score the skin, dry uncovered overnight, rub with salt, slow-roast about 150–160°C for 2–3 h to render the fat, then blast at 220–240°C to crackle (or braise, press, chill, portion and crisp).
 - Beef cheek braise: trim sinew, season, sear hard, remove; sweat mirepoix, add tomato paste, deglaze with red wine and reduce; return cheeks, add brown stock two-thirds up and a bouquet garni; cover, braise ~150°C for 3–4 h until fork-tender; strain, reduce the sauce to nappe, season.
+- Sodium bicarbonate (bicarbonate of soda, baking soda) tenderiser: it raises the surface pH, so thin meat slices hold water and stay soft. Use about 1 tsp per 500 g for 15–20 min, then rinse and dry. Too much tastes soapy. Natural tenderisers (papaya, pineapple, kiwi, ginger, yoghurt): short time only, or the meat turns mushy.
+- Goat: lean, strong, tough, so slow-cook it (curry, stew). Kangaroo: very lean, sear fast, medium-rare. Venison: backstrap medium-rare, leg braised. Rabbit: braise. Marinate game; lean game dries out if overcooked.
+- Skewers: even 2–3 cm cubes, soak bamboo skewers 30 min, marinate, grill on medium-high and turn, 75°C for pork, chicken and mince (satay, souvlaki, kofta).
+- Roast rack of lamb: French-trimmed, seasoned, seared, roasted at about 200°C for 15–20 min to 55–57°C, rested 10 min, cut into cutlets.
 - Slice against the grain: cuts the muscle fibres short, so the meat is tender to chew.
 - Tough, dry steak — three common causes. It was overcooked (no probe, left too long). It was not rested, or cut with the grain. It was the wrong cut: a tough lean cut cooked fast. Fix: I probe, rest and slice against the grain. I match the cut to the method.
 - Searing and the Maillard reaction: I dry the surface first. I use a very hot pan, above about 140°C, with a little oil. Proteins and sugars brown. This gives crust, colour and deep flavour. It does not "seal in" juices.

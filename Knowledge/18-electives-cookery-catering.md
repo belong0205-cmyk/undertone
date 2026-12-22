@@ -5,6 +5,7 @@
 
 ## SITHCCC044 Prepare specialised food items
 - Native ingredients: wattleseed is roasted and tastes of coffee and chocolate. It goes in bread, cakes and ice cream. Lemon myrtle is a lemony leaf for fish, desserts and tea. Finger lime is citrus "caviar" for seafood and oysters. Davidson plum is sour, for jams and sauces. Quandong is tart, for pies and jams. Kakadu plum has very high vitamin C, for sauces and desserts. Macadamia is a native nut. Saltbush is a salty leaf for lamb and bread. Bush tomato (akudjura) goes in spice rubs. Pepperberry is a hot pepper. Warrigal greens are like spinach but have oxalates, so I blanch them first. Kangaroo is very lean, so I cook it rare or braise it.
+- Heirloom vegetables: old varieties grown from saved seed, not bred for shipping (purple carrots, striped beetroot, Black Russian tomatoes). Great flavour and colour, but uneven shape, short shelf life and higher cost. I use them simply, check quality on delivery, store cool and use first.
 - Fermentation: bacteria or yeast turn sugars into acids, alcohol or gas. It preserves food and adds flavour. Examples: sourdough, yoghurt, cheese, kimchi, sauerkraut, miso, soy sauce, fish sauce, vinegar, kombucha.
 - Preserved foods are treated so they keep longer and stay safe. We remove water, add salt, sugar or acid, or smoke. Or we cook and seal, or use cold. Methods: pickling (vinegar or brine), curing, drying, smoking, confit (fat), jams (sugar). Also fermenting, bottling, freezing, vacuum packing.
 - Aquatic foods beyond fish and shellfish: seaweeds (nori — sushi; kombu — dashi; wakame — salads, miso soup; agar comes from seaweed), samphire and sea succulents, sea urchin, roe and caviar, sea cucumber, yabbies, marron, eel.
@@ -17,5 +18,11 @@
 - Ferment gone wrong: fuzzy or coloured mould (pink, black, green), slime, rotten smell instead of a clean sour one, odd colour, mushy texture, bulging lids, pH not dropping → discard.
 - High-risk customers: pregnant, elderly and immunocompromised guests. I avoid raw, cold-smoked and unpasteurised fermented foods for them. I offer cooked options, check native ingredients for allergens and explain clearly.
 
-## Other Group A electives (short notes)
-- SITHCCC032/033 cook-chill and cook-freeze: I cook, then blast-chill, often to 3°C within 90 min. I store at 0–5°C for up to 5 days, or blast-freeze to −18°C. I reheat fast to ≥75°C core, hot-hold ≥60°C, reheat once and never re-chill.
+## SITHCCC032 Cook-chill and cook-freeze, SITHCCC033 Re-thermalise
+- Cook-chill: cook, chill fast, store cold, reheat later. Cook-freeze: freeze for longer storage. Used by hospitals, airlines, caterers and meal delivery.
+- Bulk production: choose dishes that chill well (stews, soups, braises, sauces). Scale the standard recipe: new yield ÷ old yield = factor. Adjust seasoning and time. Plan: cook, chill, pack, label, store. Large equipment: tilting kettle, combi oven, blast chiller, vacuum packer.
+- Chilling: shallow containers. 60°C to 21°C within 2 hours, then to 5°C within 4 hours (best practice: 3°C within 90 min). Blast-freeze to −18°C.
+- Packaging and labels: sealed food-grade containers or vacuum bags. Name, date cooked, use-by, batch, allergens, reheating steps.
+- Storage: chilled 0–5°C for up to 5 days; frozen −18°C. Transport in insulated or refrigerated boxes, check temperature at pick-up and delivery, reject above 5°C.
+- Monitor: probe core temperatures when cooking, chilling and reheating; fridge and freezer logs; record times and fixes.
+- Re-thermalise: check label, date, packaging, smell and temperature. Thaw in the fridge, never on the bench. Reheat fast to 75°C core, once only, never re-chill. Hot-hold ≥60°C. Portion by weight. Record time, temperature and initials.

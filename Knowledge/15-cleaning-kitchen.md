@@ -41,6 +41,7 @@ Written schedule: what, how (method, chemical, dilution, PPE), when (after use, 
 - Wrong chemical on a food surface (degreaser, drain cleaner). The residue poisons and taints food. It corrodes stainless steel and non-stick coatings. Fumes burn eyes and lungs. It may not sanitise, so bacteria survive. I use only food-safe products at the label dilution. I rinse where the label says. If it happens, I rinse, re-sanitise and throw out food that touched it.
 - Unsanitised thermometer: probing cooked chicken, then salad, moves bacteria and allergens between the foods (cross-contamination). The salad is eaten raw, so nothing kills them. Customers can get food poisoning. I wash and sanitise the probe between every food. I use an alcohol wipe or sanitiser and let it dry.
 - Decant only into labelled spray bottles; never use food containers for chemicals.
+- Broken glass or crockery: I warn others, wear gloves, use a dustpan and brush (never bare hands), wrap it and put it in a rigid labelled container. I throw out any food it touched.
 - First aid: follow SDS — rinse eyes/skin with water for 15–20 min, Poisons Information Centre 13 11 26, call 000 in an emergency.
 
 ## Waste management

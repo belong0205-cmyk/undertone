@@ -36,6 +36,7 @@ Typical food cost targets 25–35% (fine dining may be lower; cafés/pubs vary).
 
 ## Menu planning principles
 Balance of colour, texture, flavour, cooking methods and ingredients across the menu (avoid repetition — e.g. not two cream sauces or two pastry dishes); seasonality and local produce; nutritional balance and dietary options (V, VG, GF); target market and price point; kitchen equipment and staff skill; storage capacity; cost and profitability; menu descriptions must be accurate (Australian Consumer Law — no misleading claims e.g. "fresh" or "local").
+Example three-course menu: pumpkin soup (light, warm), roast chicken with potato and green beans (protein, starch, vegetable), lemon tart (cold, tart). Colours, textures and methods differ; check allergens and cost.
 - À la carte: dishes are listed and priced one by one. They are cooked to order. There is more choice and exact portion costing, but more labour and waste risk. Buffet: one fixed price, and guests serve themselves from a display. Bulk production means less labour per cover, but portion control is lost. So I cost from the average eaten per head. I watch hot-holding ≥60°C, cold ≤5°C and the 2-hour/4-hour rule. Also sneeze guards and a utensil per dish.
 
 ## Receiving stock (SITXINV006)

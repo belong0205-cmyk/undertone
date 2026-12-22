@@ -54,6 +54,11 @@ Ice cream base: crème anglaise (pasteurised), chilled, churned (incorporates ai
 ## Dessert sauces
 Crème anglaise, chocolate, caramel or butterscotch, fruit coulis, sabayon, Chantilly cream.
 
+## Poaching, flambé and sugar alternatives
+- Poaching fruit: simmer gently (70–85°C) in water, sugar and vanilla, lemon or spices (or wine). Pears, peaches, quince. Cook until a knife slips in, cool in the syrup, reduce the syrup for a glaze.
+- Flambé (crêpes Suzette, bananas Foster): take the pan off the heat, add warm spirit (never pour from the bottle over a flame), ignite with a long lighter, stand back with hair tied. Keep a lid or fire blanket close. Some alcohol stays, so tell guests who avoid it.
+- Sugar alternatives: honey, maple syrup, date paste, stevia, erythritol. For low-sugar or diabetic guests. They change sweetness, browning, texture and set; honey is not vegan. Test first.
+
 ## Plating and presentation
 Contrast of temperature, texture (tuiles, praline, crumbs), colour and flavour; correct portion (e.g. 2 scoops ice cream, 1/12 of a 22 cm cake); height; neat sauce (dots, swipes, quenelles); edible garnish; clean rim; cold plates for cold desserts, warm for hot; serve frozen and hot items at once.
 - Quality indicators: the texture is true to type. Smooth custard, light mousse, crisp pastry, a clean set. No lumps, ice crystals, weeping or cracks. The flavour is balanced: sweet against acid, bitter or salt, not cloying. Correct serving temperature and portion. Neat, clean plating with a fresh garnish.

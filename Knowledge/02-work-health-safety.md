@@ -54,5 +54,8 @@
 - Bleeding: I press on the wound, raise it and cover it with a dressing. I know the first aider and where the kit is.
 - First aid DRSABCD (HLTAID011): Danger, Response, Send for help (000), Airway, Breathing, CPR (30 compressions : 2 breaths), Defibrillation (AED).
 
+## Workplace security
+- I lock the kitchen, storeroom, cool room and back door at close, and keep keys and alarm codes private. Never prop doors open. Visitors and drivers sign in. I report strangers, theft and broken locks. Cash and valuables go in a safe or locker.
+
 ## Safe work practices for cooks
 I follow manufacturer instructions and workplace procedures. I use only equipment I am trained on. I tag faulty equipment "Out of service" and report it. I wear full uniform: long-sleeved jacket, long pants, apron, enclosed non-slip shoes, hat. I clean as I go. I call "behind", "hot", "sharp" and "corner". I manage fatigue and stress.

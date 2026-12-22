@@ -52,6 +52,7 @@ The 11 usually listed: peanut, tree nuts, milk, egg, sesame, soy, fish, crustace
 - Egg-free: aquafaba, flax egg, commercial egg replacer; egg-free pasta and mayonnaise.
 - Diabetic: controlled carbohydrate portions, low GI foods (wholegrains, legumes), little added sugar. Also high fibre and regular meals. Low fat or heart-healthy: lean meat, no skin, unsaturated oils. No cream or butter sauces. I grill, steam or poach instead of frying. Low salt: I use herbs, spices, citrus and garlic for flavour. No stock powders, soy sauce or processed meats. High fibre: wholegrains, legumes, vegetables, fruit with skin. High protein or energy: I enrich with milk powder, eggs, cream and nut butters. I serve small frequent meals.
 - Low FODMAP (IBS): limit onion, garlic, wheat, apple, pear, stone fruit, legumes, lactose. I use garlic-infused oil and green spring onion tops. Texture-modified (dysphagia — IDDSI levels 3–7 food, 0–4 drinks): follow the speech pathologist exactly.
+- IDDSI food levels: 7 regular, easy to chew; 6 soft and bite-sized (1.5 cm); 5 minced and moist (small soft lumps); 4 pureed (smooth, holds its shape); 3 liquidised (pours). I use moulds so it still looks good, test with a fork and add cream or butter for energy.
 - Pregnancy: no deli meats, pâté, soft cheeses (unless cooked), raw seafood, smoked salmon. Also no pre-cut salads, raw eggs, undercooked meat or alcohol. Limit high-mercury fish (flake, swordfish, marlin).
 
 ## Cultural and religious requirements
