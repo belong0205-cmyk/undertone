@@ -1,8 +1,7 @@
 # Group A electives — Cookery and Catering
 
-## SITHCCC038 Buffets and SITHCCC040 Cheese (short notes)
+## SITHCCC038 Buffets (short notes)
 - Buffets: plan numbers, dietary labels (V/VG/GF, allergens), chafing dishes, ice wells, sneeze guards. Hot ≥60°C (never reheat in chafing dishes), cold ≤5°C. Never mix new food with old, swap small platters, discard displayed leftovers.
-- Cheese: fresh (ricotta, feta), soft white-rind (brie), washed rind, semi-hard (gouda). Hard (cheddar), very hard (parmesan), blue (Roquefort), haloumi. Store 2–8°C in cheese paper, fresh cheeses ≤5°C (Listeria). Serve at room temperature (2h/4h).
 
 ## SITHCCC044 Prepare specialised food items
 - Native ingredients: wattleseed is roasted and tastes of coffee and chocolate. It goes in bread, cakes and ice cream. Lemon myrtle is a lemony leaf for fish, desserts and tea. Finger lime is citrus "caviar" for seafood and oysters. Davidson plum is sour, for jams and sauces. Quandong is tart, for pies and jams. Kakadu plum has very high vitamin C, for sauces and desserts. Macadamia is a native nut. Saltbush is a salty leaf for lamb and bread. Bush tomato (akudjura) goes in spice rubs. Pepperberry is a hot pepper. Warrigal greens are like spinach but have oxalates, so I blanch them first. Kangaroo is very lean, so I cook it rare or braise it.
@@ -20,5 +19,3 @@
 
 ## Other Group A electives (short notes)
 - SITHCCC032/033 cook-chill and cook-freeze: I cook, then blast-chill, often to 3°C within 90 min. I store at 0–5°C for up to 5 days, or blast-freeze to −18°C. I reheat fast to ≥75°C core, hot-hold ≥60°C, reheat once and never re-chill.
-- SITHCCC039 pâtés and terrines. A pâté is a smooth paste of liver, meat or fish with fat. A terrine is forcemeat in a lined mould. I cook it in a bain-marie to 70–75°C core. Then I press, chill and slice it. Listeria is the risk. So I chill fast, label and keep a short shelf life. SITHPAT014 yeast products: see file 11.
-- SITHCCC026 packaging: food-grade wrap, containers, vacuum or MAP. Labels for sale: name, ingredients, allergens (PEAL), use-by/best-before. Also storage, business details, lot, net quantity.

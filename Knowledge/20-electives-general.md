@@ -1,9 +1,7 @@
 # Group C electives — General
 
 ## Other Group C electives (short notes)
-- SITXWHS006 risk management: see file 02 (identify, assess, control, review). Keep a risk register.
 - HLTAID011 first aid: see file 02. Choking: 5 back blows, 5 chest thrusts. Anaphylaxis: adrenaline autoinjector in the outer thigh, lay flat, call 000. Second dose after 5 min.
-- BSBSUS211 sustainability: reduce, reuse, recycle; save energy and water. Buy local and seasonal (file 14).
 
 ## SITXCCS014 Provide service to customers
 - Customer service means meeting or beating what customers expect. Service is friendly, prompt, accurate and professional. Standards: I greet promptly, know the menu, take orders accurately and serve on time. I follow workplace policies.
@@ -22,4 +20,3 @@
 - Front and back of house teamwork: pass on orders, timing, 86'd items, specials, allergies, feedback and complaints; briefings; respect.
 - Records: complaint and feedback register, incident and allergen reports, refunds and comps, follow-up actions.
 
-- SITXINV007 purchasing: see file 16. SITXCOM007 cultural sensitivity: I respect diversity and avoid stereotypes and discrimination (anti-discrimination law). I use plain English and respect religious food laws. I show Aboriginal and Torres Strait Islander cultural awareness. SITXCOM006/SIRXOSM002/003: I give reliable information and follow the social media policy. Privacy, nothing misleading, reply to reviews professionally.
