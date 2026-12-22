@@ -515,5 +515,16 @@ reread.flush()
 check(!FileManager.default.fileExists(atPath: historyDir.path) && reread.entries.isEmpty
       && HistoryStore(directory: historyDir, now: historyNow).entries.isEmpty, "clear history removes the files")
 
+// The knowledge base is sent in every request: keep it within its size budget (characters of the notes
+// KnowledgeBase sends, i.e. Knowledge/*.md without fixed-answers.md, counted as `wc -m` does).
+let knowledgeCap = 191_500
+let knowledgeFiles = ((try? FileManager.default.contentsOfDirectory(atPath: "Knowledge")) ?? [])
+    .filter { $0.hasSuffix(".md") && $0 != FixedAnswers.fileName }
+let knowledgeSize = knowledgeFiles.reduce(0) {
+    $0 + ((try? String(contentsOfFile: "Knowledge/" + $1, encoding: .utf8))?.unicodeScalars.count ?? 0)
+}
+check(!knowledgeFiles.isEmpty && knowledgeSize <= knowledgeCap,
+      "knowledge base is \(knowledgeSize) of \(knowledgeCap) characters")
+
 print(failures == 0 ? "ALL PASSED" : "\(failures) FAILED")
 exit(failures == 0 ? 0 : 1)
